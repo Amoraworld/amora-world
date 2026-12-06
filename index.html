@@ -72,4 +72,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeInfo();closePl
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();let shown=0;document.querySelectorAll('.tile').forEach(c=>{const ok=(c.dataset.title||'').toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)shown++});document.querySelectorAll('.row-section').forEach(s=>{s.style.display=[...s.querySelectorAll('.tile')].some(c=>c.style.display!=='none')?'':'none'});document.getElementById('noResults').style.display=shown?'none':'block'});
 </script>
 </body>
+</html>
                                                                                                                                                                                                                                          </html>
