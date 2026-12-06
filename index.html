@@ -52,4 +52,25 @@ function closeInfo(){document.getElementById('modal').classList.remove('open')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();let count=0;document.querySelectorAll('.card').forEach(c=>{const ok=(c.dataset.title||'').toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)count++})});
 </script>
-</body></html>
+
+<section id="amora-episode-1" style="background:#090909;color:#e8d19a;padding:40px 16px;text-align:center;">
+  <p style="letter-spacing:4px;font-size:12px;">AMORA WORLD ORIGINAL</p>
+  <h2 style="font-family:Georgia,serif;">THE WRONG FIANCÉ</h2>
+  <p style="color:#c5b58e;">Season 1 · Episode 1</p>
+
+  <div style="max-width:380px;margin:25px auto;">
+    <div style="position:relative;padding-top:177.78%;">
+      <iframe
+        src="https://player.vimeo.com/video/1253076843"
+        title="The Wrong Fiancé Episode 1"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen
+        style="position:absolute;top:0;left:0;width:100%;height:100%;border:1px solid #b08d45;">
+      </iframe>
+    </div>
+  </div>
+
+  <p style="color:#ddd;font-size:14px;">Watch the first episode of our original drama series.</p>
+</section>
+</body>
+</html>
