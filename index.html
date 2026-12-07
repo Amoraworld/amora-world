@@ -1,119 +1,107 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>AMORA WORLD</title>
+<title>AMORA WORLD | Stories Without Borders</title>
 <style>
-:root{--bg:#080808;--gold:#c9a45c;--muted:#aaa}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Arial,sans-serif}
-header{height:66px;position:sticky;top:0;z-index:5;background:#090909f5;border-bottom:1px solid #292929;display:flex;align-items:center;gap:28px;padding:0 4%}
+:root{--bg:#080808;--gold:#c9a45c;--white:#f5f5f5;--muted:#aaa;--panel:#171717}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+header{height:68px;position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:30px;padding:0 4%;background:rgba(8,8,8,.97);border-bottom:1px solid #292929}
 .brand{font-size:23px;font-weight:900;letter-spacing:2px;color:var(--gold);text-decoration:none;white-space:nowrap}
-nav{display:flex;gap:20px;flex:1}nav a{color:#ddd;text-decoration:none;font-size:13px}
-input{background:#171717;border:1px solid #555;color:white;padding:10px;width:190px}
-main{padding:25px 4% 60px}.shelf{margin:0 0 38px}.shelf h2{font-size:20px;margin:0 0 15px}
-.track{display:flex;gap:14px;overflow-x:auto;padding:0 2px 12px;align-items:flex-start}
-.tile{flex:0 0 175px;cursor:pointer;min-width:0;transition:transform .18s}.tile:hover{transform:scale(1.035)}
-.poster{display:block;width:100%;height:263px;object-fit:cover;object-position:center;border-radius:4px;background:#161616;border:1px solid #292929}
-.tile h3{font-size:13px;margin:8px 0 3px;line-height:1.25}.meta{font-size:11px;color:#999;line-height:1.3}
-.original{flex-basis:200px}.original .poster{height:300px}
-.empty{height:300px;border:1px dashed #806a3c;display:none;align-items:center;justify-content:center;text-align:center;color:var(--gold);padding:16px}
-.contact{border-top:1px solid #333;padding:24px 0;margin-top:35px;color:#bbb;line-height:1.7}.contact strong{color:var(--gold)}
-footer{border-top:1px solid #292929;padding:24px 4%;font-size:12px;color:#888}
-.overlay{display:none;position:fixed;inset:0;background:#000e;z-index:20;overflow:auto;padding:30px 14px}
-.dialog{max-width:850px;margin:25px auto;background:#151515;border:1px solid #54452b;position:relative}
-.close{position:absolute;right:12px;top:12px;border:0;background:#080808;color:white;font-size:25px;width:36px;height:36px;cursor:pointer;border-radius:50%;z-index:2}
-.detail{padding:30px}.detail h1{font: bold 32px Georgia,serif;margin:0 0 8px;color:var(--gold)}.detail p{color:#ccc;line-height:1.6;max-width:700px}
-.episodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}
-.episode{background:#222;border:1px solid #393939;padding:15px;text-align:left;color:white;cursor:pointer;border-radius:3px}
-.episode strong{display:block;margin-bottom:6px}.episode small{color:#aaa}
-.episode:disabled{opacity:.55;cursor:default}
-.watch{display:inline-block;background:var(--gold);color:#111;padding:11px 16px;text-decoration:none;font-weight:bold;margin-top:10px}
-.player{display:none;position:fixed;inset:0;background:#000f;z-index:30;align-items:center;justify-content:center;padding:15px}
-.playerbox{width:min(900px,100%);position:relative}.player iframe{width:100%;aspect-ratio:16/9;border:0;background:#000}
-.player button{position:absolute;right:0;top:-42px;padding:9px 14px;background:var(--gold);border:0;font-weight:bold}
-@media(max-width:650px){header{height:60px;padding:0 12px;gap:12px}.brand{font-size:18px}nav{gap:10px}nav a{font-size:11px}nav a:nth-child(n+3){display:none}input{width:105px;padding:8px;font-size:11px}main{padding:20px 13px}.tile{flex-basis:135px}.poster{height:203px}.original{flex-basis:155px}.original .poster,.empty{height:232px}.detail{padding:22px}.detail h1{font-size:27px}}
+nav{display:flex;align-items:center;gap:22px;flex:1}nav a{color:#ddd;text-decoration:none;font-size:13px}nav a:hover{color:var(--gold)}
+#search{width:190px;background:#171717;border:1px solid #555;color:white;padding:10px 12px;border-radius:3px;outline:none}#search:focus{border-color:var(--gold)}
+main{padding:28px 4% 55px}.shelf{margin:0 0 38px}.shelf-heading{font-size:21px;font-weight:700;margin:0 0 15px}.gold-rule{height:2px;width:42px;background:var(--gold);margin-top:9px}
+.rail{display:flex;gap:15px;overflow-x:auto;padding:2px 3px 14px;scrollbar-width:thin;scrollbar-color:#555 transparent;align-items:flex-start}
+.tile{position:relative;flex:0 0 176px;min-width:0;cursor:pointer;transition:transform .18s ease}.tile:hover{transform:scale(1.04);z-index:2}
+.poster{display:block;width:100%;height:264px;object-fit:cover;object-position:center;border-radius:4px;background:#181818;border:1px solid #292929}
+.tile.original{flex-basis:205px}.tile.original .poster{height:307px}
+.tile-action{position:absolute;left:8px;right:8px;bottom:9px;background:rgba(0,0,0,.82);color:white;text-align:center;padding:9px 5px;font-size:12px;opacity:0;transition:opacity .18s;border-radius:2px}.tile:hover .tile-action,.tile:focus-within .tile-action{opacity:1}
+.empty-message{display:none;color:#c9a45c;font-size:12px;padding:15px;text-align:center}
+.contact{border-top:1px solid #303030;margin-top:42px;padding:25px 0 5px;display:flex;justify-content:space-between;align-items:center;gap:20px}.contact h2{font-size:17px;margin:0 0 7px}.contact p{margin:0;color:#aaa;font-size:13px;line-height:1.5}
+.contact-link,.gold-button{display:inline-block;background:var(--gold);color:#111;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:.5px;padding:12px 16px;border:0;border-radius:2px;cursor:pointer;white-space:nowrap}
+footer{border-top:1px solid #292929;padding:23px 4%;font-size:12px;color:#888;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}footer strong{color:var(--gold);letter-spacing:1px}
+.overlay{display:none;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.9);overflow:auto;padding:5vh 14px}.overlay.show{display:block}
+.dialog{position:relative;max-width:850px;margin:20px auto;background:#151515;border:1px solid #55462e;border-radius:4px;overflow:hidden}
+.close{position:absolute;right:12px;top:12px;z-index:3;width:36px;height:36px;border:0;border-radius:50%;background:#080808;color:white;font-size:24px;cursor:pointer}
+.detail{padding:30px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:1.5px;font-weight:bold}.detail h1{font:700 32px Georgia,serif;color:var(--gold);margin:9px 0}.detail p{color:#ccc;line-height:1.6;max-width:700px}.detail-meta{color:#999;font-size:12px}
+.episode-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}.episode{display:block;width:100%;padding:16px;text-align:left;background:#222;border:1px solid #414141;color:white;border-radius:3px;cursor:pointer}.episode strong{display:block;margin-bottom:6px}.episode span{color:#aaa;font-size:12px}.episode:disabled{opacity:.5;cursor:not-allowed}
+.playback{display:none;position:fixed;inset:0;z-index:50;background:#000;align-items:center;justify-content:center;padding:18px}.playback.show{display:flex}.player-frame{width:min(100%,1050px);position:relative}.player-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}.player-close{position:absolute;right:0;top:-43px;background:var(--gold);border:0;padding:10px 15px;font-weight:bold;cursor:pointer}
+.notice{font-size:12px;color:#999;margin-top:16px}
+@media(max-width:650px){header{height:60px;padding:0 12px;gap:12px}.brand{font-size:18px}nav{gap:11px}nav a{font-size:11px}nav a:nth-child(n+3){display:none}#search{width:112px;padding:8px;font-size:11px}main{padding:20px 13px 45px}.shelf-heading{font-size:18px}.tile{flex-basis:135px}.poster{height:203px}.tile.original{flex-basis:158px}.tile.original .poster{height:237px}.contact{align-items:flex-start;flex-direction:column}.detail{padding:22px}.detail h1{font-size:27px}}
 </style>
 </head>
 <body>
 <header>
-<a class="brand" href="#">AMORA WORLD</a>
-<nav><a href="#">Home</a><a href="#originals">Originals</a><a href="#movies">Movies</a><a href="#contact">Filmmakers</a></nav>
-<input id="search" type="search" placeholder="Search titles..." aria-label="Search titles">
+  <a class="brand" href="#home">AMORA WORLD</a>
+  <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#originals">Originals</a><a href="#movies">Movies</a><a href="#contact">Contact</a></nav>
+  <input id="search" type="search" placeholder="Search titles" aria-label="Search titles">
 </header>
-<main>
-<section class="shelf" id="originals"><h2>AMORA WORLD ORIGINALS</h2><div class="track">
-<article class="tile original" data-title="The Wrong Fiancé" onclick="showSeries()">
-<img class="poster" src="wrong-fiance-poster.jpg" alt="The Wrong Fiancé poster" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-<div class="empty">THE WRONG FIANCÉ<br>Poster not loaded</div>
-<h3>The Wrong Fiancé</h3><div class="meta">AMORA Original · Season 1</div>
-</article>
-</div></section>
-<section class="shelf" id="movies"><h2>INDIAN MOVIES</h2><div class="track">
-<article class="tile" data-title="Jab We Met" onclick="showFilm('Jab We Met','2007 · Romance · Comedy','A romantic comedy about two strangers whose unexpected meeting changes their lives.','https://www.youtube.com/@ShemarooMovies')">
-<img class="poster" src="https://upload.wikimedia.org/wikipedia/en/9/9f/Jab_We_Met.jpg" alt="Jab We Met poster"><h3>Jab We Met</h3><div class="meta">2007 · Romance · Comedy</div></article>
-<article class="tile" data-title="KGF Chapter 1" onclick="showFilm('KGF: Chapter 1','2018 · Action · Drama','A period action drama set around the Kolar Gold Fields.','https://www.youtube.com/@GoldminesTelefilms')">
-<img class="poster" src="https://upload.wikimedia.org/wikipedia/en/6/ સ/ kgf_chapter_1.jpg" alt="KGF Chapter 1 poster" onerror="this.src='https://upload.wikimedia.org/wikipedia/en/6/6c/K.G.F_Chapter_1_poster.jpg'"><h3>KGF: Chapter 1</h3><div class="meta">2018 · Action · Drama</div></article>
-<article class="tile" data-title="Jersey" onclick="showFilm('Jersey','2022 · Sports · Drama','A former cricketer attempts a return to the sport for his son.','https://www.youtube.com/@ShemarooMovies')">
-<img class="poster" src="https://upload.wikimedia.org/wikipedia/en/2/2b/Jersey_film_poster.jpg" alt="Jersey poster"><h3>Jersey</h3><div class="meta">2022 · Sports · Drama</div></article>
-<article class="tile" data-title="Shemaroo Movies" onclick="showFilm('Shemaroo Movies','Official movie collection','Explore films made available by the official publisher.','https://www.youtube.com/@ShemarooMovies')">
-<img class="poster" src="https://i.ytimg.com/vi/VpUEGQMP4Cc/hqdefault.jpg" alt="Shemaroo movie collection"><h3>Shemaroo Movies</h3><div class="meta">Official publisher collection</div></article>
-</div></section>
-<section class="contact" id="contact"><strong>FILMMAKER &amp; BUSINESS ENQUIRIES</strong><br>Have a film or series to share with AMORA WORLD?<br><a style="color:#c9a45c" href="mailto:Amora.world.media@gmail.com">Amora.world.media@gmail.com</a></section>
+<main id="home">
+  <section class="shelf" id="originals">
+    <h2 class="shelf-heading">AMORA WORLD ORIGINALS<div class="gold-rule"></div></h2>
+    <div class="rail">
+      <article class="tile original" data-title="The Wrong Fiancé" tabindex="0" role="button" aria-label="Open The Wrong Fiancé details" onclick="openSeries()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSeries()}">
+        <img class="poster" src="wrong-fiance-poster.jpg" alt="The Wrong Fiancé official poster" onerror="posterFailed(this)">
+        <span class="tile-action">VIEW SERIES</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="shelf" id="movies">
+    <h2 class="shelf-heading">INDIAN MOVIES<div class="gold-rule"></div></h2>
+    <div class="rail" id="movieRail">
+      <article class="tile" data-title="Jab We Met" tabindex="0" role="button" aria-label="Jab We Met details" onclick="openFilm('Jab We Met','2007 · Romance · Comedy','A romantic comedy about two strangers whose unexpected meeting changes their lives.')" onkeydown="if(event.key==='Enter'){openFilm('Jab We Met','2007 · Romance · Comedy','A romantic comedy about two strangers whose unexpected meeting changes their lives.')} ">
+        <img class="poster" src="https://upload.wikimedia.org/wikipedia/en/9/9f/Jab_We_Met.jpg" alt="Jab We Met official movie poster" onerror="posterFailed(this)"><span class="tile-action">VIEW DETAILS</span>
+      </article>
+      <article class="tile" data-title="KGF Chapter 1" tabindex="0" role="button" aria-label="KGF Chapter 1 details" onclick="openFilm('KGF: Chapter 1','2018 · Action · Drama','A period action drama set around the Kolar Gold Fields.')" onkeydown="if(event.key==='Enter'){openFilm('KGF: Chapter 1','2018 · Action · Drama','A period action drama set around the Kolar Gold Fields.')}">
+        <img class="poster" src="https://upload.wikimedia.org/wikipedia/en/6/6c/K.G.F_Chapter_1_poster.jpg" alt="KGF Chapter 1 official movie poster" onerror="posterFailed(this)"><span class="tile-action">VIEW DETAILS</span>
+      </article>
+      <article class="tile" data-title="Jersey" tabindex="0" role="button" aria-label="Jersey details" onclick="openFilm('Jersey','2022 · Sports · Drama','A former cricketer attempts a return to the sport for his son.')" onkeydown="if(event.key==='Enter'){openFilm('Jersey','2022 · Sports · Drama','A former cricketer attempts a return to the sport for his son.')}">
+        <img class="poster" src="https://upload.wikimedia.org/wikipedia/en/2/2b/Jersey_film_poster.jpg" alt="Jersey official movie poster" onerror="posterFailed(this)"><span class="tile-action">VIEW DETAILS</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div><h2>CONTACT THE TEAM</h2><p>For filmmaker submissions, partnerships and general enquiries, get in touch with AMORA WORLD.</p></div>
+    <a class="contact-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Amora.world.media%40gmail.com&amp;su=AMORA%20WORLD%20Enquiry" target="_blank" rel="noopener">CONTACT THE TEAM</a>
+  </section>
 </main>
-<footer>© <span id="year"></span> AMORA WORLD · Stories Without Borders</footer>
-<div class="overlay" id="overlay" onclick="if(event.target===this)closeDetail()"><div class="dialog"><button class="close" onclick="closeDetail()">×</button><div class="detail" id="detail"></div></div></div>
-<div class="player" id="player"><div class="playerbox"><button onclick="closePlayer()">CLOSE ✕</button><iframe id="video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="AMORA WORLD video"></iframe></div></div>
+<footer><strong>AMORA WORLD</strong><span>Stories Without Borders.</span><span>© <span id="year"></span> AMORA WORLD</span></footer>
+
+<div class="overlay" id="detailsOverlay" onclick="if(event.target===this)closeDetails()" role="dialog" aria-modal="true" aria-label="Title details">
+  <div class="dialog"><button class="close" onclick="closeDetails()" aria-label="Close">×</button><div class="detail" id="detailsContent"></div></div>
+</div>
+<div class="playback" id="playback" aria-label="AMORA WORLD video player">
+  <div class="player-frame"><button class="player-close" onclick="closePlayback()">CLOSE ✕</button><iframe id="amoraVideo" src="" title="AMORA WORLD video player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
-function openDetail(html){document.getElementById('detail').innerHTML=html;document.getElementById('overlay').style.display='block';document.body.style.overflow='hidden'}
-function closeDetail(){document.getElementById('overlay').style.display='none';document.body.style.overflow=''}
-function showSeries(){
-openDetail('<div class="meta">AMORA WORLD ORIGINAL · INDIAN DRAMA</div><h1>The Wrong Fiancé</h1><p>Aarav has a plan, and Riya becomes an unexpected part of it. A paid arrangement soon draws everyone into a web of secrets, family pressure and unexpected truths.</p><h2>Season 1 · Episodes</h2><div class="episodes"><button class="episode" onclick="playEpisode()"><strong>Episode 1</strong><small>Watch episode · 1 minute</small></button><button class="episode" disabled><strong>Episode 2</strong><small>Coming to AMORA WORLD</small></button><button class="episode" disabled><strong>Episode 3</strong><small>Coming to AMORA WORLD</small></button></div>');
+const EPISODE_ONE_EMBED = 'https://player.vimeo.com/video/1253076843?autoplay=1&title=0&byline=0&portrait=0';
+document.getElementById('year').textContent = new Date().getFullYear();
+function posterFailed(img){
+  const tile = img.closest('.tile');
+  if(tile && !tile.classList.contains('original')) tile.remove();
+  else if(tile){img.style.display='none';const msg=document.createElement('div');msg.className='empty-message';msg.textContent='Poster image could not load';tile.insertBefore(msg,img.nextSibling);msg.style.display='block';}
 }
-function showFilm(name,meta,desc,url){openDetail('<div class="meta">'+meta+'</div><h1>'+name+'</h1><p>'+desc+'</p><p>Viewing availability depends on the official rights holder.</p><a class="watch" href="'+url+'" target="_blank" rel="noopener">VISIT OFFICIAL FILM CHANNEL ↗</a>')}
-function playEpisode(){closeDetail();document.getElementById('player').style.display='flex';document.getElementById('video').src='https://player.vimeo.com/video/1253076843?autoplay=1'}
-function closePlayer(){document.getElementById('player').style.display='none';document.getElementById('video').src=''}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDetail();closePlayer()}});
-document.getElementById('search').addEventListener('input',function(){let q=this.value.toLowerCase().trim();document.querySelectorAll('.tile').forEach(t=>t.style.display=(t.dataset.title||'').toLowerCase().includes(q)?'':'none')});
-</script>
-</body></html>ies/search?query=Jersey',label:'Find official Shemaroo listing'}
-};
-function openTitle(id){
- const t=titles[id];if(!t)return;
- document.getElementById('dialogBody').innerHTML='<h2>'+t.name+'</h2><div class="tile-meta">'+t.meta+'</div><p>'+t.desc+'</p><a class="watch" href="'+t.url+'" target="_blank" rel="noopener">'+t.label+' ↗</a>';
- document.getElementById('overlay').style.display='block';document.body.style.overflow='hidden';
+function showDetails(markup){document.getElementById('detailsContent').innerHTML=markup;document.getElementById('detailsOverlay').classList.add('show');document.body.style.overflow='hidden';}
+function closeDetails(){document.getElementById('detailsOverlay').classList.remove('show');document.body.style.overflow='';}
+function openSeries(){
+ showDetails('<div class="eyebrow">AMORA WORLD ORIGINAL · INDIAN DRAMA</div><h1>The Wrong Fiancé</h1><div class="detail-meta">Season 1 · Drama · Suspense</div><p>Aarav has a plan, and Riya becomes an unexpected part of it. A paid arrangement soon draws everyone into a web of secrets, family pressure and unexpected truths.</p><h2>Season 1 — Episodes</h2><div class="episode-list"><button class="episode" onclick="playEpisodeOne()"><strong>Episode 1</strong><span>Play episode · 1 minute</span></button><button class="episode" disabled><strong>Episode 2</strong><span>Video not connected yet</span></button><button class="episode" disabled><strong>Episode 3</strong><span>Video not connected yet</span></button></div><p class="notice">Episodes 2 and 3 can be switched on as soon as their video links are added.</p>');
 }
-function closeTitle(){document.getElementById('overlay').style.display='none';document.body.style.overflow=''}
+function openFilm(name,meta,description){
+ showDetails('<div class="eyebrow">INDIAN MOVIES</div><h1>'+name+'</h1><div class="detail-meta">'+meta+'</div><p>'+description+'</p><p class="notice">This title is displayed in the catalogue, but its licensed video has not yet been connected to AMORA WORLD. It will not send viewers to another website.</p>');
+}
+function playEpisodeOne(){closeDetails();document.getElementById('playback').classList.add('show');document.getElementById('amoraVideo').src=EPISODE_ONE_EMBED;}
+function closePlayback(){document.getElementById('playback').classList.remove('show');document.getElementById('amoraVideo').src='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDetails();closePlayback();}});
 document.getElementById('search').addEventListener('input',function(){
- const q=this.value.toLowerCase().trim();
- document.querySelectorAll('.tile').forEach(tile=>{tile.style.display=(tile.dataset.title||'').toLowerCase().includes(q)?'':'none'});
+ const q=this.value.toLowerCase().trim();let visible=0;
+ document.querySelectorAll('.tile').forEach(tile=>{const match=(tile.dataset.title||'').toLowerCase().includes(q);tile.style.display=match?'':'none';if(match)visible++;});
+ document.querySelectorAll('.shelf').forEach(section=>{const rail=section.querySelector('.rail');if(rail)section.style.display=[...rail.querySelectorAll('.tile')].some(tile=>tile.style.display!=='none')?'':'none';});
 });
 </script>
 </body>
-</html> onclick="openExternal('https://indiancine.ma/grid/year')"><div class="poster" style="--art:linear-gradient(145deg,#6d553c,#201a15 72%,#080808)"><span class="poster-kicker">EARLY INDIAN CINEMA</span><span class="poster-title">RAJA<br>HARISHCHANDRA</span></div><h3>Raja Harishchandra</h3><small>Silent-era Indian cinema</small><span class="status">BROWSE ARCHIVE ↗</span></article>
-</div></section>
-
-<section class="row-section" id="independent"><div class="row-head"><h2>INDEPENDENT STORIES</h2><p>Fresh voices from filmmakers around the world</p></div><div class="rail">
-<article class="tile" data-title="Independent Film Collection" onclick="showInfo('Independent Film Collection','This collection will feature independent films submitted by filmmakers and approved for publication on AMORA WORLD.')"><div class="poster" style="--art:linear-gradient(145deg,#31504a,#111d1a 70%)"><span class="poster-kicker">CURATED CINEMA</span><span class="poster-title">INDEPENDENT<br>VOICES</span></div><h3>Independent Film Collection</h3><small>Films from emerging creators</small><span class="status">COLLECTION IN PROGRESS</span></article>
-<article class="tile" data-title="Short Films" onclick="showInfo('Short Films','A dedicated space for short films and new voices will be added as titles are approved.')"><div class="poster" style="--art:linear-gradient(145deg,#5a3945,#1b1016 70%)"><span class="poster-kicker">SHORT FORM</span><span class="poster-title">SHORT<br>FILMS</span></div><h3>Short Films</h3><small>Stories in every length</small><span class="status">COMING SOON</span></article>
-</div></section>
-
-<div class="wide-promo" id="filmmakers"><div><div class="eyebrow">YOUR STORY BELONGS HERE</div><h2>Are you a filmmaker?</h2><p>AMORA WORLD is building a home for independent filmmakers. We welcome enquiries from creators with films and series ready for consideration. Publication is subject to review and permission.</p></div><button class="btn btn-gold" onclick="showInfo('Filmmaker enquiries','The filmmaker submission contact will be added here when AMORA WORLD has an official contact email.')">FILMMAKER ENQUIRIES</button></div>
-<div class="no-results" id="noResults">No titles match your search yet.</div>
-</main>
-<footer><div><strong>AMORA WORLD</strong><br><br>Stories Without Borders.</div><div>Originals · Indian Movies · Classics · Independent Cinema</div><div>© <span id="year"></span> AMORA WORLD</div></footer>
-<div class="modal" id="infoModal" role="dialog" aria-modal="true"><div class="dialog"><button class="x" onclick="closeInfo()" aria-label="Close">×</button><div class="eyebrow">AMORA WORLD</div><h2 id="infoTitle"></h2><p id="infoText"></p><button class="btn btn-gold" onclick="closeInfo()">GOT IT</button></div></div>
-<div class="player" id="amora-player"><div class="player-inner"><button class="player-close" onclick="closePlayer()">✕ CLOSE</button><div class="eyebrow" style="text-align:center;margin-bottom:12px">AMORA WORLD ORIGINAL</div><div class="video-wrap"><iframe id="amora-video" src="" title="The Wrong Fiancé Episode 1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div><h3>THE WRONG FIANCÉ</h3><p>Season 1 · Episode 1</p></div></div>
-<script>
-document.getElementById('year').textContent=new Date().getFullYear();
-function showInfo(t,p){document.getElementById('infoTitle').textContent=t;document.getElementById('infoText').textContent=p;document.getElementById('infoModal').classList.add('show')}
-function closeInfo(){document.getElementById('infoModal').classList.remove('show')}
-function openExternal(url){window.open(url,'_blank','noopener')}
-function playAmoraEpisode(){document.getElementById('amora-player').classList.add('show');document.getElementById('amora-video').src='https://player.vimeo.com/video/1253076843?autoplay=1'}
-function closePlayer(){document.getElementById('amora-player').classList.remove('show');document.getElementById('amora-video').src=''}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeInfo();closePlayer()}});
-document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();let shown=0;document.querySelectorAll('.tile').forEach(c=>{const ok=(c.dataset.title||'').toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)shown++});document.querySelectorAll('.row-section').forEach(s=>{s.style.display=[...s.querySelectorAll('.tile')].some(c=>c.style.display!=='none')?'':'none'});document.getElementById('noResults').style.display=shown?'none':'block'});
-</script>
-</body>
-</html>                                                                                                                                                                                                                                        
+</html>
