@@ -1,107 +1,490 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080808">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
 <title>AMORA WORLD | Stories Without Borders</title>
+
 <style>
-:root{--bg:#080808;--gold:#c9a45c;--white:#f5f5f5;--muted:#aaa;--panel:#171717}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
-header{height:68px;position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:30px;padding:0 4%;background:rgba(8,8,8,.97);border-bottom:1px solid #292929}
-.brand{font-size:23px;font-weight:900;letter-spacing:2px;color:var(--gold);text-decoration:none;white-space:nowrap}
-nav{display:flex;align-items:center;gap:22px;flex:1}nav a{color:#ddd;text-decoration:none;font-size:13px}nav a:hover{color:var(--gold)}
-#search{width:190px;background:#171717;border:1px solid #555;color:white;padding:10px 12px;border-radius:3px;outline:none}#search:focus{border-color:var(--gold)}
-main{padding:28px 4% 55px}.shelf{margin:0 0 38px}.shelf-heading{font-size:21px;font-weight:700;margin:0 0 15px}.gold-rule{height:2px;width:42px;background:var(--gold);margin-top:9px}
-.rail{display:flex;gap:15px;overflow-x:auto;padding:2px 3px 14px;scrollbar-width:thin;scrollbar-color:#555 transparent;align-items:flex-start}
-.tile{position:relative;flex:0 0 176px;min-width:0;cursor:pointer;transition:transform .18s ease}.tile:hover{transform:scale(1.04);z-index:2}
-.poster{display:block;width:100%;height:264px;object-fit:cover;object-position:center;border-radius:4px;background:#181818;border:1px solid #292929}
-.tile.original{flex-basis:205px}.tile.original .poster{height:307px}
-.tile-action{position:absolute;left:8px;right:8px;bottom:9px;background:rgba(0,0,0,.82);color:white;text-align:center;padding:9px 5px;font-size:12px;opacity:0;transition:opacity .18s;border-radius:2px}.tile:hover .tile-action,.tile:focus-within .tile-action{opacity:1}
-.empty-message{display:none;color:#c9a45c;font-size:12px;padding:15px;text-align:center}
-.contact{border-top:1px solid #303030;margin-top:42px;padding:25px 0 5px;display:flex;justify-content:space-between;align-items:center;gap:20px}.contact h2{font-size:17px;margin:0 0 7px}.contact p{margin:0;color:#aaa;font-size:13px;line-height:1.5}
-.contact-link,.gold-button{display:inline-block;background:var(--gold);color:#111;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:.5px;padding:12px 16px;border:0;border-radius:2px;cursor:pointer;white-space:nowrap}
-footer{border-top:1px solid #292929;padding:23px 4%;font-size:12px;color:#888;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}footer strong{color:var(--gold);letter-spacing:1px}
-.overlay{display:none;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.9);overflow:auto;padding:5vh 14px}.overlay.show{display:block}
-.dialog{position:relative;max-width:850px;margin:20px auto;background:#151515;border:1px solid #55462e;border-radius:4px;overflow:hidden}
-.close{position:absolute;right:12px;top:12px;z-index:3;width:36px;height:36px;border:0;border-radius:50%;background:#080808;color:white;font-size:24px;cursor:pointer}
-.detail{padding:30px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:1.5px;font-weight:bold}.detail h1{font:700 32px Georgia,serif;color:var(--gold);margin:9px 0}.detail p{color:#ccc;line-height:1.6;max-width:700px}.detail-meta{color:#999;font-size:12px}
-.episode-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}.episode{display:block;width:100%;padding:16px;text-align:left;background:#222;border:1px solid #414141;color:white;border-radius:3px;cursor:pointer}.episode strong{display:block;margin-bottom:6px}.episode span{color:#aaa;font-size:12px}.episode:disabled{opacity:.5;cursor:not-allowed}
-.playback{display:none;position:fixed;inset:0;z-index:50;background:#000;align-items:center;justify-content:center;padding:18px}.playback.show{display:flex}.player-frame{width:min(100%,1050px);position:relative}.player-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}.player-close{position:absolute;right:0;top:-43px;background:var(--gold);border:0;padding:10px 15px;font-weight:bold;cursor:pointer}
-.notice{font-size:12px;color:#999;margin-top:16px}
-@media(max-width:650px){header{height:60px;padding:0 12px;gap:12px}.brand{font-size:18px}nav{gap:11px}nav a{font-size:11px}nav a:nth-child(n+3){display:none}#search{width:112px;padding:8px;font-size:11px}main{padding:20px 13px 45px}.shelf-heading{font-size:18px}.tile{flex-basis:135px}.poster{height:203px}.tile.original{flex-basis:158px}.tile.original .poster{height:237px}.contact{align-items:flex-start;flex-direction:column}.detail{padding:22px}.detail h1{font-size:27px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;background:#080d18;color:#fff;
+font-family:Arial,Helvetica,sans-serif;
+}
+button,a{cursor:pointer}
+header{
+height:68px;background:#080d18;
+display:flex;align-items:center;gap:28px;
+padding:0 5%;position:sticky;top:0;
+z-index:10;border-bottom:1px solid #202b3a;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;
+color:#d5b36a;white-space:nowrap}
+nav{display:flex;gap:22px;flex:1}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
+nav a:hover{color:#d5b36a}
+.search{
+background:#151e2b;color:white;border:1px solid #435064;
+padding:10px 12px;width:180px;border-radius:4px;
+}
+.hero{
+min-height:490px;display:flex;align-items:flex-end;
+padding:55px 5%;
+background:
+linear-gradient(90deg,#080d18 3%,#080d18dd 35%,transparent 100%),
+linear-gradient(0deg,#080d18 0%,transparent 65%),
+url('wrong-fiance-poster.jpg') center 28%/cover no-repeat;
+}
+.hero-content{max-width:560px}
+.eyebrow{color:#d5b36a;font-size:12px;
+letter-spacing:3px;font-weight:bold}
+.hero h1{font-family:Georgia,serif;font-size:48px;
+margin:13px 0}
+.hero p{color:#ddd;line-height:1.7;font-size:14px;
+max-width:440px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{
+padding:13px 20px;border:0;border-radius:4px;
+font-weight:bold;font-size:13px;
+}
+.btn-gold{background:#d5b36a;color:#111}
+.btn-dark{background:#273345;color:white}
+.shelf{padding:27px 4% 12px}
+.shelf h2{font-size:20px;margin:0 0 15px}
+.shelf-sub{color:#929eaf;font-size:12px;margin-top:-8px}
+.rail{
+display:flex;gap:15px;overflow-x:auto;
+padding:7px 3px 19px;scrollbar-width:thin;
+}
+.tile{
+flex:0 0 165px;min-width:0;
+cursor:pointer;transition:transform .2s;
+}
+.tile:hover{transform:scale(1.04)}
+.poster{
+width:100%;height:245px;object-fit:cover;
+object-position:center;border-radius:5px;
+background:#1b2636;border:1px solid #283548;
+display:block;
+}
+.tile h3{font-size:13px;margin:9px 0 4px}
+.meta{font-size:11px;color:#98a3b2;line-height:1.5}
+.section-banner{
+margin:35px 4%;padding:35px;
+background:linear-gradient(110deg,#182437,#101522);
+border:1px solid #344052;border-radius:6px;
+}
+.section-banner h2{color:#d5b36a}
+.section-banner p{color:#c1c8d2;line-height:1.7;
+font-size:13px;max-width:650px}
+.overlay{
+display:none;position:fixed;inset:0;z-index:25;
+background:#000e;overflow-y:auto;padding:25px 12px;
+}
+.overlay.show{display:block}
+.dialog{
+max-width:900px;margin:20px auto;
+background:#101927;border:1px solid #344052;
+border-radius:6px;position:relative;overflow:hidden;
+}
+.dialog-top{
+padding:32px;background:
+linear-gradient(90deg,#101927 5%,#101927dd 60%,#10192777),
+url('wrong-fiance-poster.jpg') center 35%/cover;
+min-height:230px;
+}
+.dialog-top h1{font-family:Georgia,serif;font-size:34px;
+color:#e1bd76;margin:12px 0}
+.dialog-top p{color:#ddd;line-height:1.6;
+font-size:13px;max-width:620px}
+.close{
+position:absolute;right:14px;top:14px;
+width:38px;height:38px;border:0;border-radius:50%;
+background:#080d18;color:white;font-size:25px;z-index:3;
+}
+.episode-section{padding:20px}
+.episode-section h2{font-size:19px}
+.episode{
+display:flex;gap:16px;align-items:center;
+padding:14px 0;border-bottom:1px solid #29364a;
+}
+.episode-poster{
+width:115px;height:155px;flex-shrink:0;
+object-fit:cover;object-position:center;
+border-radius:4px;background:#253044;
+}
+.episode-info{flex:1;min-width:0}
+.episode-info h3{font-size:14px;margin:0 0 8px}
+.episode-info p{font-size:12px;line-height:1.6;
+color:#aeb9c8;margin:0 0 12px}
+.episode button{
+background:#d5b36a;color:#111;border:0;
+padding:10px 15px;border-radius:3px;
+font-weight:bold;font-size:11px;
+}
+.episode button:disabled{
+background:#344052;color:#abb3c0;cursor:not-allowed;
+}
+.player{
+display:none;position:fixed;inset:0;
+background:#000f;z-index:40;
+align-items:center;justify-content:center;padding:15px;
+}
+.player.show{display:flex}
+.player-inner{width:min(1000px,100%);position:relative}
+.player iframe{
+width:100%;aspect-ratio:16/9;border:0;
+background:#000;border-radius:4px;
+}
+.player-close{
+position:absolute;right:0;top:-45px;
+background:#d5b36a;color:#111;border:0;
+padding:10px 15px;font-weight:bold;
+}
+.player-title{color:#fff;font-size:14px;margin-top:12px}
+.contact{
+margin:35px 4%;padding:30px;
+background:#111c2b;border:1px solid #2d3b50;
+border-radius:5px;
+}
+.contact h2{color:#d5b36a}
+.contact p{font-size:13px;color:#bbc5d2;line-height:1.7}
+footer{
+border-top:1px solid #29364a;
+padding:30px 5%;color:#8995a6;
+font-size:12px;line-height:1.8;
+}
+footer strong{color:#d5b36a;font-size:17px}
+.no-results{display:none;text-align:center;
+padding:40px;color:#aaa}
+@media(max-width:650px){
+header{height:60px;padding:0 12px;gap:12px}
+.logo{font-size:17px;letter-spacing:1px}
+nav{gap:11px}
+nav a{font-size:10px}
+nav a:nth-child(n+3){display:none}
+.search{width:105px;padding:8px;font-size:11px}
+.hero{min-height:400px;padding:30px 18px;
+background-position:center 25%}
+.hero h1{font-size:36px}
+.shelf{padding:23px 13px 10px}
+.shelf h2{font-size:18px}
+.tile{flex-basis:135px}
+.poster{height:203px}
+.section-banner,.contact{margin:25px 13px;padding:22px}
+.dialog-top{padding:25px 18px;min-height:210px}
+.dialog-top h1{font-size:28px}
+.episode-section{padding:13px}
+.episode{gap:10px;padding:12px 0}
+.episode-poster{width:90px;height:125px}
+.episode-info h3{font-size:12px}
+.episode-info p{font-size:11px}
+.episode button{padding:9px;font-size:10px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <a class="brand" href="#home">AMORA WORLD</a>
-  <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#originals">Originals</a><a href="#movies">Movies</a><a href="#contact">Contact</a></nav>
-  <input id="search" type="search" placeholder="Search titles" aria-label="Search titles">
+<div class="logo">AMORA WORLD</div>
+<nav>
+<a href="#">Home</a>
+<a href="#originals">Originals</a>
+<a href="#movies">Movies</a>
+<a href="#filmmakers">Filmmakers</a>
+</nav>
+<input class="search" id="search" type="search"
+placeholder="Search titles...">
 </header>
-<main id="home">
-  <section class="shelf" id="originals">
-    <h2 class="shelf-heading">AMORA WORLD ORIGINALS<div class="gold-rule"></div></h2>
-    <div class="rail">
-      <article class="tile original" data-title="The Wrong Fiancé" tabindex="0" role="button" aria-label="Open The Wrong Fiancé details" onclick="openSeries()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSeries()}">
-        <img class="poster" src="wrong-fiance-poster.jpg" alt="The Wrong Fiancé official poster" onerror="posterFailed(this)">
-        <span class="tile-action">VIEW SERIES</span>
-      </article>
-    </div>
-  </section>
 
-  <section class="shelf" id="movies">
-    <h2 class="shelf-heading">INDIAN MOVIES<div class="gold-rule"></div></h2>
-    <div class="rail" id="movieRail">
-      <article class="tile" data-title="Jab We Met" tabindex="0" role="button" aria-label="Jab We Met details" onclick="openFilm('Jab We Met','2007 · Romance · Comedy','A romantic comedy about two strangers whose unexpected meeting changes their lives.')" onkeydown="if(event.key==='Enter'){openFilm('Jab We Met','2007 · Romance · Comedy','A romantic comedy about two strangers whose unexpected meeting changes their lives.')} ">
-        <img class="poster" src="https://upload.wikimedia.org/wikipedia/en/9/9f/Jab_We_Met.jpg" alt="Jab We Met official movie poster" onerror="posterFailed(this)"><span class="tile-action">VIEW DETAILS</span>
-      </article>
-      <article class="tile" data-title="KGF Chapter 1" tabindex="0" role="button" aria-label="KGF Chapter 1 details" onclick="openFilm('KGF: Chapter 1','2018 · Action · Drama','A period action drama set around the Kolar Gold Fields.')" onkeydown="if(event.key==='Enter'){openFilm('KGF: Chapter 1','2018 · Action · Drama','A period action drama set around the Kolar Gold Fields.')}">
-        <img class="poster" src="https://upload.wikimedia.org/wikipedia/en/6/6c/K.G.F_Chapter_1_poster.jpg" alt="KGF Chapter 1 official movie poster" onerror="posterFailed(this)"><span class="tile-action">VIEW DETAILS</span>
-      </article>
-      <article class="tile" data-title="Jersey" tabindex="0" role="button" aria-label="Jersey details" onclick="openFilm('Jersey','2022 · Sports · Drama','A former cricketer attempts a return to the sport for his son.')" onkeydown="if(event.key==='Enter'){openFilm('Jersey','2022 · Sports · Drama','A former cricketer attempts a return to the sport for his son.')}">
-        <img class="poster" src="https://upload.wikimedia.org/wikipedia/en/2/2b/Jersey_film_poster.jpg" alt="Jersey official movie poster" onerror="posterFailed(this)"><span class="tile-action">VIEW DETAILS</span>
-      </article>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div><h2>CONTACT THE TEAM</h2><p>For filmmaker submissions, partnerships and general enquiries, get in touch with AMORA WORLD.</p></div>
-    <a class="contact-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Amora.world.media%40gmail.com&amp;su=AMORA%20WORLD%20Enquiry" target="_blank" rel="noopener">CONTACT THE TEAM</a>
-  </section>
-</main>
-<footer><strong>AMORA WORLD</strong><span>Stories Without Borders.</span><span>© <span id="year"></span> AMORA WORLD</span></footer>
-
-<div class="overlay" id="detailsOverlay" onclick="if(event.target===this)closeDetails()" role="dialog" aria-modal="true" aria-label="Title details">
-  <div class="dialog"><button class="close" onclick="closeDetails()" aria-label="Close">×</button><div class="detail" id="detailsContent"></div></div>
+<section class="hero">
+<div class="hero-content">
+<div class="eyebrow">AN AMORA WORLD ORIGINAL</div>
+<h1>THE WRONG FIANCÉ</h1>
+<p>
+A paid arrangement. A family secret.
+And a truth nobody is ready to face.
+Discover the drama that changes everything.
+</p>
+<div class="actions">
+<button class="btn btn-gold" onclick="showSeries()">
+▶ EXPLORE SERIES
+</button>
+<button class="btn btn-dark" onclick="showSeries()">
+MORE INFORMATION
+</button>
 </div>
-<div class="playback" id="playback" aria-label="AMORA WORLD video player">
-  <div class="player-frame"><button class="player-close" onclick="closePlayback()">CLOSE ✕</button><iframe id="amoraVideo" src="" title="AMORA WORLD video player" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+</section>
+
+<main>
+
+<section class="shelf" id="originals">
+<h2>AMORA WORLD ORIGINALS</h2>
+<div class="rail">
+<article class="tile" data-title="The Wrong Fiancé"
+onclick="showSeries()">
+<img class="poster" src="wrong-fiance-poster.jpg"
+alt="The Wrong Fiancé">
+<h3>The Wrong Fiancé</h3>
+<div class="meta">AMORA Original · Season 1 · Drama</div>
+</article>
+</div>
+</section>
+
+<section class="shelf" id="movies">
+<h2>INDIAN CINEMA</h2>
+<p class="shelf-sub">A growing collection of films for AMORA WORLD viewers.</p>
+<div class="rail">
+<article class="tile" data-title="Jab We Met">
+<img class="poster"
+src="https://upload.wikimedia.org/wikipedia/en/9/9f/Jab_We_Met.jpg"
+alt="Jab We Met">
+<h3>Jab We Met</h3>
+<div class="meta">2007 · Romance · Comedy</div>
+</article>
+
+<article class="tile" data-title="KGF Chapter 1">
+<img class="poster"
+src="https://upload.wikimedia.org/wikipedia/en/6/6c/K.G.F_Chapter_1_poster.jpg"
+alt="KGF Chapter 1">
+<h3>KGF: Chapter 1</h3>
+<div class="meta">2018 · Action · Drama</div>
+</article>
+
+<article class="tile" data-title="Jersey">
+<img class="poster"
+src="https://upload.wikimedia.org/wikipedia/en/2/2b/Jersey_film_poster.jpg"
+alt="Jersey">
+<h3>Jersey</h3>
+<div class="meta">2022 · Sports · Drama</div>
+</article>
+</div>
+</section>
+
+<div class="section-banner">
+<div class="eyebrow">STORIES WITHOUT BORDERS</div>
+<h2>More than a streaming platform.</h2>
+<p>
+AMORA WORLD brings original productions and films from
+independent creators together in one destination.
+A home for stories, talent and unforgettable entertainment.
+</p>
+</div>
+
+<section class="contact" id="filmmakers">
+<div class="eyebrow">JOIN AMORA WORLD</div>
+<h2>Are you a filmmaker?</h2>
+<p>
+Have a film or series you would like AMORA WORLD to consider?
+Our team welcomes enquiries from filmmakers, producers
+and creative partners around the world.
+</p>
+<a class="btn btn-gold"
+href="mailto:Amora.world.media@gmail.com?subject=AMORA%20WORLD%20Enquiry"
+style="display:inline-block;text-decoration:none">
+CONTACT THE TEAM
+</a>
+</section>
+
+<div class="no-results" id="noResults">
+No titles match your search.
+</div>
+
+</main>
+
+<footer>
+<strong>AMORA WORLD</strong>
+<p>Stories Without Borders.</p>
+<p>Originals · Movies · Independent Cinema</p>
+<p>© <span id="year"></span> AMORA WORLD. All rights reserved.</p>
+</footer>
+
+<div class="overlay" id="details"
+onclick="if(event.target===this)closeDetails()">
+<div class="dialog">
+<button class="close" onclick="closeDetails()">×</button>
+
+<div class="dialog-top">
+<div class="eyebrow">AMORA WORLD ORIGINAL</div>
+<h1>THE WRONG FIANCÉ</h1>
+<p>
+Aarav pays Riya to pretend to be his fiancée,
+expecting a simple arrangement. But when Ananya
+arrives claiming she is still the woman Aarav
+is supposed to marry, his carefully arranged
+plan begins to unravel.
+</p>
+</div>
+
+<div class="episode-section">
+<h2>Season 1 · Episodes</h2>
+<div id="episodes"></div>
+</div>
+</div>
+</div>
+
+<div class="player" id="player">
+<div class="player-inner">
+<button class="player-close" onclick="closePlayer()">
+CLOSE ✕
+</button>
+<iframe id="video" src=""
+allow="autoplay; fullscreen; picture-in-picture"
+allowfullscreen
+title="AMORA WORLD episode player">
+</iframe>
+<div class="player-title" id="playingTitle"></div>
+</div>
 </div>
 
 <script>
-const EPISODE_ONE_EMBED = 'https://player.vimeo.com/video/1253076843?autoplay=1&title=0&byline=0&portrait=0';
-document.getElementById('year').textContent = new Date().getFullYear();
-function posterFailed(img){
-  const tile = img.closest('.tile');
-  if(tile && !tile.classList.contains('original')) tile.remove();
-  else if(tile){img.style.display='none';const msg=document.createElement('div');msg.className='empty-message';msg.textContent='Poster image could not load';tile.insertBefore(msg,img.nextSibling);msg.style.display='block';}
+
+document.getElementById("year").textContent=
+new Date().getFullYear();
+
+const episodes=[
+{
+number:1,
+title:"The Wrong Fiancé",
+description:"Aarav pays Riya to pretend to be his fiancée, expecting a simple arrangement. But when Ananya suddenly arrives claiming she is still the woman Aarav is supposed to marry, his carefully arranged plan begins to unravel.",
+poster:"episode-1-poster.png",
+video:"https://player.vimeo.com/video/1253076843"
+},
+{
+number:2,
+title:"The Receipt",
+description:"As Ananya demands answers, a shocking payment receipt exposes Rajendra's involvement in her disappearance. But her biggest revelation suggests that Riya's arrival in Aarav's life was no coincidence.",
+poster:"episode-2-poster.png",
+video:"https://player.vimeo.com/video/1254371221"
+},
+{
+number:3,
+title:"A Father's Secret",
+description:"Aarav begins searching for answers after discovering that his father may be behind the strange arrangement. But when Rajendra is confronted, his carefully guarded reaction raises even more disturbing questions.",
+poster:"",
+video:"https://player.vimeo.com/video/1254371203"
+},
+{
+number:4,
+title:"The Question He Couldn't Answer",
+description:"Aarav confronts Rajendra, demanding an explanation for the arrangements involving Riya and Ananya. But his father's silence reveals that the truth may be far more complicated than Aarav imagined.",
+poster:"",
+video:""
+},
+{
+number:5,
+title:"The Secret Behind Her Name",
+description:"As Aarav distances himself from his father, Riya begins questioning why she was chosen for the arrangement. Meanwhile, Ananya's investigation uncovers signs that their involvement may be connected to a much older family secret.",
+poster:"",
+video:"",
+upcoming:true
 }
-function showDetails(markup){document.getElementById('detailsContent').innerHTML=markup;document.getElementById('detailsOverlay').classList.add('show');document.body.style.overflow='hidden';}
-function closeDetails(){document.getElementById('detailsOverlay').classList.remove('show');document.body.style.overflow='';}
-function openSeries(){
- showDetails('<div class="eyebrow">AMORA WORLD ORIGINAL · INDIAN DRAMA</div><h1>The Wrong Fiancé</h1><div class="detail-meta">Season 1 · Drama · Suspense</div><p>Aarav has a plan, and Riya becomes an unexpected part of it. A paid arrangement soon draws everyone into a web of secrets, family pressure and unexpected truths.</p><h2>Season 1 — Episodes</h2><div class="episode-list"><button class="episode" onclick="playEpisodeOne()"><strong>Episode 1</strong><span>Play episode · 1 minute</span></button><button class="episode" disabled><strong>Episode 2</strong><span>Video not connected yet</span></button><button class="episode" disabled><strong>Episode 3</strong><span>Video not connected yet</span></button></div><p class="notice">Episodes 2 and 3 can be switched on as soon as their video links are added.</p>');
+];
+
+function showSeries(){
+const list=document.getElementById("episodes");
+list.innerHTML="";
+
+episodes.forEach(ep=>{
+const available=!!ep.video;
+const item=document.createElement("div");
+item.className="episode";
+
+let poster;
+if(ep.poster){
+poster=document.createElement("img");
+poster.src=ep.poster;
+poster.alt="Episode "+ep.number+" poster";
+poster.className="episode-poster";
+poster.onerror=function(){
+this.style.display="none";
+};
+}else{
+poster=document.createElement("div");
+poster.className="episode-poster";
+poster.style.cssText=
+"display:flex;align-items:center;justify-content:center;color:#d5b36a;font-size:28px;font-weight:bold";
+poster.textContent="0"+ep.number;
 }
-function openFilm(name,meta,description){
- showDetails('<div class="eyebrow">INDIAN MOVIES</div><h1>'+name+'</h1><div class="detail-meta">'+meta+'</div><p>'+description+'</p><p class="notice">This title is displayed in the catalogue, but its licensed video has not yet been connected to AMORA WORLD. It will not send viewers to another website.</p>');
+
+const info=document.createElement("div");
+info.className="episode-info";
+
+const heading=document.createElement("h3");
+heading.textContent="EPISODE "+ep.number+" — "+ep.title;
+
+const description=document.createElement("p");
+description.textContent=ep.description;
+
+const button=document.createElement("button");
+button.textContent=available?"▶ PLAY EPISODE":
+(ep.upcoming?"UPCOMING":"COMING SOON");
+button.disabled=!available;
+
+if(available){
+button.onclick=()=>playEpisode(ep.number);
 }
-function playEpisodeOne(){closeDetails();document.getElementById('playback').classList.add('show');document.getElementById('amoraVideo').src=EPISODE_ONE_EMBED;}
-function closePlayback(){document.getElementById('playback').classList.remove('show');document.getElementById('amoraVideo').src='';}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDetails();closePlayback();}});
-document.getElementById('search').addEventListener('input',function(){
- const q=this.value.toLowerCase().trim();let visible=0;
- document.querySelectorAll('.tile').forEach(tile=>{const match=(tile.dataset.title||'').toLowerCase().includes(q);tile.style.display=match?'':'none';if(match)visible++;});
- document.querySelectorAll('.shelf').forEach(section=>{const rail=section.querySelector('.rail');if(rail)section.style.display=[...rail.querySelectorAll('.tile')].some(tile=>tile.style.display!=='none')?'':'none';});
+
+info.append(heading,description,button);
+item.append(poster,info);
+list.appendChild(item);
 });
+
+document.getElementById("details").classList.add("show");
+document.body.style.overflow="hidden";
+}
+
+function closeDetails(){
+document.getElementById("details").classList.remove("show");
+document.body.style.overflow="";
+}
+
+function playEpisode(number){
+const ep=episodes.find(item=>item.number===number);
+if(!ep||!ep.video)return;
+
+closeDetails();
+
+document.getElementById("playingTitle").textContent=
+"THE WRONG FIANCÉ · EPISODE "+ep.number+" — "+ep.title;
+
+document.getElementById("player").classList.add("show");
+
+document.getElementById("video").src=
+ep.video+"?autoplay=1&title=0&byline=0&portrait=0";
+}
+
+function closePlayer(){
+document.getElementById("player").classList.remove("show");
+document.getElementById("video").src="";
+}
+
+document.getElementById("search").addEventListener("input",function(){
+const query=this.value.toLowerCase().trim();
+let count=0;
+
+document.querySelectorAll(".tile").forEach(tile=>{
+const match=(tile.dataset.title||"").toLowerCase().includes(query);
+tile.style.display=match?"":"none";
+if(match)count++;
+});
+
+document.getElementById("noResults").style.display=
+count===0?"block":"none";
+});
+
+document.addEventListener("keydown",function(event){
+if(event.key==="Escape"){
+closeDetails();
+closePlayer();
+}
+});
+
 </script>
 </body>
 </html>
